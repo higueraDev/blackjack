@@ -9,7 +9,7 @@
   --panel: rgb(0 0 0 / 0.28);
   --win: #5fd38d;
   --lose: #ff7a6b;
-  --card-w: clamp(64px, 17vw, 112px);
+  --card-w: clamp(72px, 19vw, 120px);
   --card-ratio: 1.529;
   --radius: 14px;
   color-scheme: dark;
@@ -110,6 +110,7 @@ body {
 .seat__head {
   display: flex;
   align-items: center;
+  justify-content: center;
   gap: 10px;
   margin-bottom: 8px;
 }
@@ -136,8 +137,8 @@ body {
 
 .hand {
   display: flex;
+  justify-content: center;
   min-height: calc(var(--card-w) * var(--card-ratio));
-  padding-left: 4px;
   perspective: 900px;
 }
 
