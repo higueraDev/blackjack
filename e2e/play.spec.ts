@@ -17,8 +17,8 @@ test('se juega una ronda completa sin errores', async ({ page }, testInfo) => {
   expect(overflow).toBeLessThanOrEqual(0);
   await shot('1-apuesta');
 
-  await page.getByRole('button', { name: 'Apostar $50' }).click();
-  await page.getByRole('button', { name: 'Apostar $25' }).click();
+  await page.getByRole('button', { name: 'Apostar $50', exact: true }).click();
+  await page.getByRole('button', { name: 'Apostar $25', exact: true }).click();
   await expect(page.locator('[data-ref="bet"]')).toHaveText('$75');
 
   await page.getByRole('button', { name: /Repartir/ }).click();
