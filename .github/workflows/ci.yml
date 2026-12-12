@@ -36,9 +36,9 @@ jobs:
       - name: TEMP imprimir capturas
         if: always()
         run: |
-          for f in $(find test-results -name '*.png' | sort); do
+          for f in $(find test-results -name '*.jpg' | sort); do
             echo "=====SHOT $(basename $f)"
-            convert "$f" -resize '700x>' -quality 72 jpg:- | base64 -w0
+            base64 -w0 "$f"
             echo
             echo "=====END"
           done

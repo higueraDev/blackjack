@@ -104,6 +104,9 @@ export function createView(root: HTMLElement, onAction: (action: Action) => void
 
   let rendered: { player: Card[]; dealer: Card[]; holeHidden: boolean } = { player: [], dealer: [], holeHidden: false };
   let busyUntil = 0;
+  // Durante una animación se muestran los controles de la jugada anterior, deshabilitados,
+  // para no adelantar el resultado antes de que caigan las cartas.
+  let shownControls: GameState | undefined;
   let timer: ReturnType<typeof setTimeout> | undefined;
 
   function updateControls(state: GameState, busy: boolean): void {
@@ -199,15 +202,17 @@ export function createView(root: HTMLElement, onAction: (action: Action) => void
       if (timer) clearTimeout(timer);
       if (duration > 0) {
         busyUntil = Date.now() + duration;
-        updateControls(state, true);
+        updateControls(shownControls ?? state, true);
         timer = setTimeout(() => {
           updateStatus(state, best);
           updateControls(state, false);
+          shownControls = state;
         }, duration);
       } else {
         busyUntil = 0;
         updateStatus(state, best);
         updateControls(state, false);
+        shownControls = state;
       }
     },
   };

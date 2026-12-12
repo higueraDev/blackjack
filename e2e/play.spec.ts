@@ -6,7 +6,7 @@ test('se juega una ronda completa sin errores', async ({ page }, testInfo) => {
   page.on('console', (msg) => msg.type() === 'error' && errors.push(msg.text()));
 
   const shot = (name: string) =>
-    page.screenshot({ path: testInfo.outputPath(`${testInfo.project.name}-${name}.png`), fullPage: true });
+    page.screenshot({ path: testInfo.outputPath(`${testInfo.project.name}-${name}.jpg`), fullPage: true, quality: 75 });
 
   await page.goto('./');
   await expect(page.getByRole('heading', { name: 'Blackjack' })).toBeVisible();
@@ -29,7 +29,7 @@ test('se juega una ronda completa sin errores', async ({ page }, testInfo) => {
 
   const stand = page.getByRole('button', { name: /Plantarse/ });
   if (await stand.isVisible()) await stand.click();
-  await expect(page.getByRole('button', { name: /Repetir/ })).toBeVisible({ timeout: 10_000 });
+  await expect(page.getByRole('button', { name: /Repetir/ })).toBeEnabled({ timeout: 10_000 });
   await expect(page.locator('.card.is-facedown')).toHaveCount(0);
   await shot('3-resultado');
 
